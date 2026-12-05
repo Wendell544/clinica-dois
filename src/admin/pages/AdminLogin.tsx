@@ -116,7 +116,7 @@ export default function AdminLogin() {
 
         {isDemoMode && (
           <div className="mt-6 rounded-2xl border border-warning/25 bg-warning/[0.07] p-4 text-xs leading-relaxed text-warning/90">
-            <p className="font-semibold">Modo demonstração (Supabase não configurado)</p>
+            <p className="font-semibold">Versão de demonstração (Supabase não configurado)</p>
             <p className="mt-1">
               E-mail: <code>{DEMO_CREDENTIALS.email}</code> · Senha: <code>{DEMO_CREDENTIALS.password}</code>
             </p>
