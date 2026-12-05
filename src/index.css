@@ -1,0 +1,329 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "./site/site.css";
+
+/* ------------------------------------------------------------------
+   Sorrir.com — Design system (luxo acolhedor)
+   Noite com um fio de vinho · vinho Sorrir · champanhe · porcelana
+   Paleta extraída dos prints do Instagram (veja marca/FASE-1.md).
+------------------------------------------------------------------- */
+
+:root {
+  --radius: 0.875rem;
+
+  /* Paleta base */
+  --noite-950: #0c0709;
+  --noite-900: #120b0e;
+  --noite-850: #170e12;
+  --noite-800: #1d1317;
+  --noite-700: #2a1c21;
+  --noite-600: #3a2a30;
+  --champ: #d6b582;
+  --champ-light: #ead3aa;
+  --champ-dark: #a8864f;
+  --porcelana: #f8f3ed;
+  --areia: #ece2d6;
+  --vinho: #84122a;
+  --vinho-escuro: #5c0d20;
+  --vinho-claro: #a3203b;
+  --rubi: #e8798a;
+  --carvao: #252429;
+  --bronze: #7d5d2e;
+  --cinza-claro: #6a5d60;
+
+  /* Tokens shadcn/ui (painel) */
+  --background: var(--noite-900);
+  --foreground: var(--porcelana);
+  --card: #1a1014;
+  --card-foreground: var(--porcelana);
+  --popover: #1c1216;
+  --popover-foreground: var(--porcelana);
+  --primary: var(--champ);
+  --primary-foreground: var(--noite-900);
+  --secondary: var(--noite-700);
+  --secondary-foreground: var(--porcelana);
+  --muted: #1f1519;
+  --muted-foreground: #b5a6a4;
+  --accent: #2b1b21;
+  --accent-foreground: var(--porcelana);
+  --destructive: #ef5b6b;
+  --border: rgb(214 181 130 / 0.16);
+  --input: rgb(248 243 237 / 0.14);
+  --ring: var(--champ);
+
+  --success: #4fc596;
+  --info: #7fb0e8;
+  --warning: #e9bd66;
+
+  /* Movimento: curva "expo out" — acelera rápido e assenta suave */
+  --lux-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Sombras em camadas (profundidade realista) */
+  --lux-shadow-sm: 0 1px 1px rgb(0 0 0 / 0.25), 0 2px 6px -1px rgb(0 0 0 / 0.25), 0 10px 24px -12px rgb(0 0 0 / 0.5);
+  --lux-shadow-md: 0 1px 1px rgb(0 0 0 / 0.3), 0 4px 10px -2px rgb(0 0 0 / 0.28), 0 18px 40px -16px rgb(0 0 0 / 0.6), 0 40px 80px -40px rgb(214 181 130 / 0.16);
+  --lux-shadow-lg: 0 2px 2px rgb(0 0 0 / 0.3), 0 8px 18px -4px rgb(0 0 0 / 0.3), 0 30px 60px -20px rgb(0 0 0 / 0.65), 0 60px 120px -50px rgb(132 18 42 / 0.45);
+  --lux-shadow-champ: 0 0 0 1px rgb(214 181 130 / 0.45), 0 12px 34px -12px rgb(214 181 130 / 0.55);
+
+  --champ-gradient: linear-gradient(135deg, #f4e4c4 0%, #e2c597 22%, #d6b582 45%, #ad8a52 70%, #ead3aa 100%);
+  --champ-gradient-soft: linear-gradient(135deg, rgb(234 211 170 / 0.9), rgb(214 181 130 / 0.9) 50%, rgb(168 134 79 / 0.9));
+  --vinho-gradient: linear-gradient(135deg, #a3203b 0%, #84122a 48%, #5c0d20 100%);
+}
+
+@theme inline {
+  --font-sans: "Montserrat Variable", "Montserrat", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Playfair Display Variable", "Playfair Display", Georgia, "Times New Roman", serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-info: var(--info);
+  --color-warning: var(--warning);
+
+  --color-champ: var(--champ);
+  --color-champ-light: var(--champ-light);
+  --color-champ-dark: var(--champ-dark);
+  --color-porcelana: var(--porcelana);
+  --color-areia: var(--areia);
+  --color-vinho: var(--vinho);
+  --color-vinho-escuro: var(--vinho-escuro);
+  --color-vinho-claro: var(--vinho-claro);
+  --color-rubi: var(--rubi);
+  --color-carvao: var(--carvao);
+  --color-bronze: var(--bronze);
+  --color-cinza-claro: var(--cinza-claro);
+  --color-noite: var(--noite-900);
+  --color-noite-950: var(--noite-950);
+  --color-noite-900: var(--noite-900);
+  --color-noite-850: var(--noite-850);
+  --color-noite-800: var(--noite-800);
+  --color-noite-700: var(--noite-700);
+  --color-noite-600: var(--noite-600);
+
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 3px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 6px);
+  --radius-2xl: calc(var(--radius) + 12px);
+
+  /* Movimento e profundidade (valores definidos em :root) → classes ease-lux, shadow-lux-* */
+  --ease-lux: var(--lux-ease);
+  --shadow-lux-sm: var(--lux-shadow-sm);
+  --shadow-lux-md: var(--lux-shadow-md);
+  --shadow-lux-lg: var(--lux-shadow-lg);
+  --shadow-champ-glow: var(--lux-shadow-champ);
+
+
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "kern", "liga";
+    overflow-x: hidden;
+  }
+  ::selection {
+    background: rgb(132 18 42 / 0.65);
+    color: var(--porcelana);
+  }
+  h1, h2, h3, h4 {
+    @apply font-display;
+    letter-spacing: -0.01em;
+  }
+  /* Algarismos alinhados nos títulos */
+  h1, h2, h3, h4, .font-display {
+    font-variant-numeric: lining-nums;
+  }
+  :focus-visible {
+    outline: 2px solid var(--champ);
+    outline-offset: 3px;
+  }
+  /* Scrollbar discreta */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(214 181 130 / 0.35) transparent;
+  }
+  input[type="date"]::-webkit-calendar-picker-indicator,
+  input[type="time"]::-webkit-calendar-picker-indicator {
+    filter: invert(0.85) sepia(0.4) saturate(2) hue-rotate(5deg);
+  }
+}
+
+/* ------------------------------------------------------------------
+   Utilitários de luxo
+------------------------------------------------------------------- */
+@utility text-champ-gradient {
+  background-image: var(--champ-gradient);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility bg-champ-gradient {
+  background-image: var(--champ-gradient);
+}
+
+@utility glass {
+  background: linear-gradient(180deg, rgb(29 19 23 / 0.86), rgb(18 11 14 / 0.78));
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+/* Borda dourada em gradiente (usa máscara) */
+@utility border-champ-gradient {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(140deg, rgb(234 211 170 / 0.75), rgb(214 181 130 / 0.15) 40%, rgb(214 181 130 / 0.08) 60%, rgb(234 211 170 / 0.55));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+}
+
+@utility hairline {
+  background: linear-gradient(90deg, transparent, rgb(214 181 130 / 0.55), transparent);
+  height: 1px;
+}
+
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--champ);
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Respeita quem prefere menos movimento */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Poeira dourada */
+.champ-dust {
+  opacity: 0;
+  animation-name: dust-rise;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+@keyframes dust-rise {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  12% { opacity: var(--o, 0.6); }
+  85% { opacity: var(--o, 0.6); }
+  100% { transform: translate3d(var(--drift, 0px), -110vh, 0); opacity: 0; }
+}
+
+/* Impressão (comandas) */
+@media print {
+  :root {
+    /* com color-scheme dark o Chrome pinta as margens da página de escuro */
+    color-scheme: light;
+  }
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  [data-sonner-toaster] {
+    display: none !important;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Holofote que segue o mouse/dedo (SpotlightCard) — o brilho é um
+   círculo movido com translate3d: nada de repintar a cada frame.
+------------------------------------------------------------------- */
+.spot-blob {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 9999px;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle, rgb(234 211 170 / 0.16) 0%, rgb(214 181 130 / 0.07) 38%, transparent 68%);
+  transition: opacity 0.6s var(--lux-ease);
+}
+.spot-blob--edge {
+  background: radial-gradient(circle, rgb(246 232 196 / 0.95) 0%, rgb(214 181 130 / 0.55) 26%, transparent 60%);
+}
+.spot-card[data-spotlight="on"] .spot-blob {
+  opacity: 1;
+}
+.spot-edge {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+/* Elevação suave de cards interativos */
+.lift {
+  transition:
+    translate 0.6s var(--lux-ease),
+    box-shadow 0.6s var(--lux-ease),
+    border-color 0.6s var(--lux-ease);
+}
+@media (hover: hover) {
+  .lift:hover {
+    translate: 0 -4px;
+    box-shadow: var(--lux-shadow-lg);
+  }
+}
+
+/* Hachura de horário bloqueado (painel) */
+.hatch {
+  background-image: repeating-linear-gradient(135deg, rgb(239 91 107 / 0.1) 0 8px, transparent 8px 16px);
+}
+

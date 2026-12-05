@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR" style="background: #120b0e">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#120b0e" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <!-- seo -->
+  </head>
+  <body style="margin: 0; background: #120b0e">
+    <div id="root">
+      <!-- Tela de abertura: aparece enquanto o site carrega (e se o navegador não conseguir carregá-lo) -->
+      <div
+        style="min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px; box-sizing: border-box; text-align: center; color: #f8f3ed; background: radial-gradient(ellipse 60% 45% at 50% 0%, rgba(132, 18, 42, 0.28), transparent 70%), #120b0e"
+      >
+        <div style="font-family: 'Playfair Display Variable', Georgia, 'Times New Roman', serif; font-size: 42px; font-weight: 500; letter-spacing: -0.01em">
+          Sorrir<span style="color: #e8798a">.</span>com
+        </div>
+        <div style="font: 600 11px/1 system-ui, -apple-system, sans-serif; letter-spacing: 0.34em; text-transform: uppercase; color: #d6b582">
+          Odontologia · São Bento – PB
+        </div>
+        <p id="boot-msg" style="margin: 10px 0 0; max-width: 320px; font: 14px/1.5 system-ui, -apple-system, sans-serif; color: #b5a6a4">
+          Carregando…
+        </p>
+        <a
+          id="boot-ig"
+          href="https://www.instagram.com/sorrirpontocomsb/"
+          style="display: none; margin-top: 4px; padding: 12px 22px; border-radius: 999px; background: #84122a; color: #f8f3ed; font: 600 14px system-ui, -apple-system, sans-serif; text-decoration: none"
+          >Falar com a clínica no Instagram</a
+        >
+      </div>
+    </div>
+    <script>
+      // Se o site não abrir em alguns segundos (navegador muito antigo, falha de conexão…), orienta o visitante.
+      setTimeout(function () {
+        var msg = document.getElementById('boot-msg')
+        var link = document.getElementById('boot-ig')
+        if (msg) msg.textContent = 'Não foi possível carregar o site agora. Atualize a página ou fale com a clínica pelo Instagram.'
+        if (link) link.style.display = 'inline-block'
+      }, 12000)
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

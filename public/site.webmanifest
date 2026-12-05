@@ -1,0 +1,16 @@
+{
+  "name": "Sorrir.com – Odontologia",
+  "short_name": "Sorrir.com",
+  "description": "Sorrir.com – Odontologia em São Bento – PB. Implantes e reabilitação oral. Agende sua avaliação.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#120B0E",
+  "theme_color": "#120B0E",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
