@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router'
 import { ArrowLeft, FileDown, LoaderCircle, Printer } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -20,6 +20,27 @@ const pageCss = (format: Format, thermalHeightMm: number) =>
     : `@page { size: 80mm ${thermalHeightMm}mm; margin: 3mm 2mm; }`
 
 const PX_TO_MM = 25.4 / 96
+const A4_WIDTH_PX = 210 / PX_TO_MM
+
+/** Em telas estreitas mostra a folha A4 inteira, reduzida (como a prévia de um PDF). Na impressão, tamanho real. */
+function FitA4({ children }: { children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null)
+  const [zoom, setZoom] = useState(1)
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const observer = new ResizeObserver(([entry]) => setZoom(Math.min(1, entry.contentRect.width / A4_WIDTH_PX)))
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+  return (
+    <div ref={ref} className="w-full print:w-auto">
+      <div className="mx-auto w-[210mm] print:w-auto print:[zoom:1]!" style={{ zoom }}>
+        {children}
+      </div>
+    </div>
+  )
+}
 
 export default function ComandaPrint() {
   const { id } = useParams()
@@ -137,7 +158,9 @@ export default function ComandaPrint() {
         ) : !comanda ? (
           <LoaderCircle className="mt-20 size-8 animate-spin text-champ" />
         ) : format === 'a4' ? (
-          <A4Sheet comanda={comanda} appointment={appointment} />
+          <FitA4>
+            <A4Sheet comanda={comanda} appointment={appointment} />
+          </FitA4>
         ) : (
           <ThermalSheet comanda={comanda} appointment={appointment} contentRef={measureThermal} />
         )}

@@ -189,7 +189,6 @@
 @utility glass {
   background: linear-gradient(180deg, rgb(29 19 23 / 0.86), rgb(18 11 14 / 0.78));
   backdrop-filter: blur(18px) saturate(140%);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
 }
 
 /* Borda dourada em gradiente (usa máscara) */

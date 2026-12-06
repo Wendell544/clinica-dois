@@ -247,8 +247,12 @@ export function createArch3D(): Arch3D {
     uScan: { value: -9 },
     uScanI: { value: 0 },
     uEdge: { value: new Color().setRGB(1, 0.72, 0.36) },
-    /** coroas que faltavam: limiar próprio (contorno → inteira) e cor da borda (rubi → champanhe) */
-    uGapThr: { value: 1.2 },
+    /**
+     * coroas que faltavam: anéis de contorno (planejamento digital) que depois se preenchem a partir do implante.
+     * uGapLineY: anéis visíveis acima deste y (9 = nenhum) · uGapFill: coroa preenchida acima deste y (9 = nada, -9 = inteira)
+     */
+    uGapLineY: { value: 9 },
+    uGapFill: { value: 9 },
     uGapEdge: { value: RUBI.clone() },
     /** implantes: deslocamento ao longo do eixo, giro e limiar de dissolução */
     uImplantY: { value: -2.3 },
@@ -333,7 +337,8 @@ uniform float uShineI;
 uniform float uScan;
 uniform float uScanI;
 uniform vec3 uEdge;
-uniform float uGapThr;
+uniform float uGapLineY;
+uniform float uGapFill;
 uniform vec3 uGapEdge;
 uniform float uImplantThr;
 ${DISSOLVE}`,
@@ -346,11 +351,20 @@ ${DISSOLVE}`,
         if (dcN < uThreshold) discard;
         float dcEdge = 1.0 - smoothstep(0.0, 0.05, dcN - uThreshold);
         vec3 dcEdgeCol = uEdge;
-        // coroas que faltavam (contorno → materialização) e implantes (aparecem e depois somem)
-        float dcG = dcNoise(vObj * 6.0 + vSeed * 2.3) * 0.7 + dcNoise(vObj * 13.0 + 1.3) * 0.3;
-        float dcThr = vPart > 0.5 ? uImplantThr : (vGap > 0.5 ? uGapThr : -1.0);
-        if (dcG < dcThr) discard;
-        float dcGE = (1.0 - smoothstep(0.0, 0.06, dcG - dcThr)) * step(-0.5, dcThr);
+        float dcGE = 0.0;
+        if (vPart > 0.5) {
+          // implantes: aparecem e depois somem em faíscas douradas
+          float dcG = dcNoise(vObj * 6.0 + vSeed * 2.3) * 0.7 + dcNoise(vObj * 13.0 + 1.3) * 0.3;
+          if (dcG < uImplantThr) discard;
+          dcGE = (1.0 - smoothstep(0.0, 0.06, dcG - uImplantThr)) * step(-0.5, uImplantThr);
+        } else if (vGap > 0.5) {
+          // coroas que faltavam: anéis de contorno (como no planejamento digital), depois a coroa
+          // se completa do implante até a borda — nunca "furos" no esmalte
+          float dcFill = step(uGapFill, vObj.y);
+          float dcRing = (1.0 - dcFill) * step(uGapLineY, vObj.y) * step(fract(vObj.y * 7.0 + 0.35), 0.3);
+          if (dcFill + dcRing < 0.5) discard;
+          dcGE = max(dcRing * 0.55, dcFill * (1.0 - smoothstep(0.0, 0.07, vObj.y - uGapFill)));
+        }
         if (dcGE > dcEdge) {
           dcEdge = dcGE;
           dcEdgeCol = vPart > 0.5 ? vec3(1.0, 0.78, 0.48) : uGapEdge;
@@ -455,8 +469,10 @@ ${DISSOLVE}`,
     uniforms.uScan.value = s.scan
     uniforms.uScanI.value = s.scanI
     uniforms.uThreshold.value = s.threshold
-    // contorno (0,62 = só ilhas soltas) → coroa inteira; a borda passa de rubi a champanhe
-    uniforms.uGapThr.value = s.crown > 0 ? 0.62 - 0.7 * s.crown : 1.2 - 0.58 * s.ghost
+    // anéis surgem do colo para a borda (avaliação) → a coroa se completa a partir do implante;
+    // a cor do contorno passa de rubi a champanhe
+    uniforms.uGapLineY.value = s.ghost > 0 ? 0.05 - 1.5 * s.ghost : 9
+    uniforms.uGapFill.value = s.crown >= 1 ? -9 : s.crown > 0 ? 0.04 - 1.5 * s.crown : 9
     uniforms.uGapEdge.value.copy(RUBI).lerp(CHAMP, s.crown)
     // implante: sobe girando (três voltas até encaixar) e depois some
     const k = 1 - s.implant

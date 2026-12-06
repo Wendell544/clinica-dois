@@ -170,7 +170,7 @@ export function AgendaTimeline({ settings, today, day, onDayChange, appointments
                           exit={{ opacity: 0, x: -16 }}
                           transition={{ duration: 0.4, ease: EASE_OUT_EXPO }}
                           className={cn(
-                            'glass lift group relative flex items-center gap-3 overflow-hidden rounded-xl border border-champ/15 py-2.5 pl-4 pr-2.5',
+                            'lift group relative flex items-center gap-3 overflow-hidden rounded-xl border border-champ/15 bg-noite-800/85 py-2.5 pl-4 pr-2.5',
                             !occupiesSlot(a.status) && 'opacity-55',
                           )}
                         >

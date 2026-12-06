@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight, Lock } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { STATUS_DOT } from '@/admin/components/AdminUi'
@@ -59,12 +59,34 @@ export function AgendaWeek({ settings, today, weekStart, onWeekChange, appointme
     return out
   }, [from, to, step])
 
+  // Celular/tablet: a grade rola de lado. Abre já mostrando "hoje" e avisa que dá para deslizar.
+  const scrollerRef = useRef<HTMLDivElement>(null)
+  const [canScroll, setCanScroll] = useState(false)
+  useEffect(() => {
+    const el = scrollerRef.current
+    if (!el) return
+    const update = () => setCanScroll(el.scrollWidth > el.clientWidth + 1)
+    update()
+    const observer = new ResizeObserver(update)
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+  useEffect(() => {
+    const el = scrollerRef.current
+    const grid = el?.firstElementChild as HTMLElement | null
+    if (!el || !grid) return
+    const index = Math.round((Date.parse(today) - Date.parse(weekStart)) / 86_400_000)
+    const hoursWidth = el.querySelector<HTMLElement>('[data-hours-col]')?.offsetWidth ?? 0
+    const dayWidth = (grid.offsetWidth - hoursWidth) / 7
+    el.scrollLeft = index >= 0 && index < 7 ? index * dayWidth : 0
+  }, [weekStart, today])
+
   const now = clinicNow()
   const height = rows.length * ROW
   const y = (time: string) => ((timeToMinutes(time) - from) / step) * ROW
 
   return (
-    <div className="border-champ-gradient rounded-[1.5rem] bg-noite-800/50 p-3 sm:p-5">
+    <div className="border-champ-gradient min-w-0 rounded-[1.5rem] bg-noite-800/50 p-3 sm:p-5">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3 px-1">
         <h2 className="font-display text-2xl font-semibold text-porcelana">
           {formatDateShort(days[0])} – {formatDateShort(days[6])}
@@ -82,10 +104,10 @@ export function AgendaWeek({ settings, today, weekStart, onWeekChange, appointme
         </div>
       </div>
 
-      <div className="no-scrollbar -mx-3 overflow-x-auto px-3 sm:mx-0 sm:px-0">
+      <div ref={scrollerRef} className="no-scrollbar -mx-3 overflow-x-auto px-3 sm:mx-0 sm:px-0">
         <div className="grid min-w-[46rem] grid-cols-[3.25rem_repeat(7,minmax(5.75rem,1fr))]">
           {/* cabeçalho */}
-          <div className="sticky left-0 z-20 bg-noite-800/95" />
+          <div data-hours-col className="sticky left-0 z-20 bg-noite-800/95" />
           {days.map((d) => (
             <div
               key={d}
@@ -194,6 +216,7 @@ export function AgendaWeek({ settings, today, weekStart, onWeekChange, appointme
         </div>
       </div>
       <p className="mt-3 px-1 text-xs text-muted-foreground">
+        {canScroll && 'Deslize para o lado para ver os outros dias. '}
         Faixas escuras: fora do expediente. Hachurado: bloqueado. Toque num horário livre para agendar.
       </p>
     </div>

@@ -28,37 +28,6 @@ export function Team({ cta = 'about' }: { cta?: 'about' | 'booking' }) {
   return (
     <section ref={ref} data-scene="drift" className="relative overflow-hidden bg-noite-950 py-24 text-porcelana sm:py-36" aria-labelledby="equipe-titulo">
       <div className="site-container grid items-center gap-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
-        <div data-portraits className="grid grid-cols-2 gap-3 sm:gap-5">
-          {CLINIC.team.map((member, i) => (
-            <figure key={member.name} className={i === 1 ? 'mt-10 sm:mt-16' : undefined}>
-              <div data-tilt="4" className="relative aspect-[4/5] overflow-hidden rounded-[1.5rem] bg-noite-800 sm:rounded-[2rem]">
-                <div data-portrait-inner className="absolute inset-0">
-                  {hasPhoto(member.photo) ? (
-                    <Photo
-                      name={member.photo}
-                      alt={`${member.fullName || member.name}, ${member.role.toLowerCase()} da ${CLINIC.name}`}
-                      className="h-full w-full object-cover"
-                      sizes="(min-width: 1024px) 28vw, 50vw"
-                    />
-                  ) : (
-                    <div className="portrait-art flex h-full w-full flex-col items-center justify-center gap-4 text-center sm:gap-6">
-                      <ImplantLine className="h-12 w-11 text-champ sm:h-16 sm:w-14" strokeWidth={1.4} />
-                      <span className="font-display text-[clamp(4rem,11vw,8rem)] italic leading-none text-champ">{member.initial}</span>
-                      <span className="label-caps px-3 text-[0.56rem] text-porcelana/55 sm:text-[0.62rem]">Foto em breve</span>
-                    </div>
-                  )}
-                </div>
-                <div data-cover aria-hidden className="absolute inset-0 origin-top bg-champ" />
-              </div>
-              <figcaption className="mt-4 sm:mt-5">
-                <span className="block font-display text-[clamp(1.35rem,2.6vw,2rem)] leading-tight">{member.fullName || member.name}</span>
-                <span className="mt-1 block text-sm text-porcelana/70">{member.role}</span>
-                <span className="mt-1 block text-xs font-semibold tracking-wide text-champ">{member.cro || `CRO-PB ${PREENCHER}`}</span>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-
         <div>
           <Reveal y={16} className="flex items-center gap-4">
             <span aria-hidden className="h-px w-10 bg-champ" />
@@ -93,6 +62,37 @@ export function Team({ cta = 'about' }: { cta?: 'about' | 'booking' }) {
               {`@${CLINIC.instagramHandle}`}
             </Button>
           </Reveal>
+        </div>
+
+        <div data-portraits className="grid grid-cols-2 gap-3 sm:gap-5 lg:order-first">
+          {CLINIC.team.map((member, i) => (
+            <figure key={member.name} className={i === 1 ? 'mt-10 sm:mt-16' : undefined}>
+              <div data-tilt="4" className="relative aspect-[4/5] overflow-hidden rounded-[1.5rem] bg-noite-800 sm:rounded-[2rem]">
+                <div data-portrait-inner className="absolute inset-0">
+                  {hasPhoto(member.photo) ? (
+                    <Photo
+                      name={member.photo}
+                      alt={`${member.fullName || member.name}, ${member.role.toLowerCase()} da ${CLINIC.name}`}
+                      className="h-full w-full object-cover"
+                      sizes="(min-width: 1024px) 28vw, 50vw"
+                    />
+                  ) : (
+                    <div className="portrait-art flex h-full w-full flex-col items-center justify-center gap-4 text-center sm:gap-6">
+                      <ImplantLine className="h-12 w-11 text-champ sm:h-16 sm:w-14" strokeWidth={1.4} />
+                      <span className="font-display text-[clamp(4rem,11vw,8rem)] italic leading-none text-champ">{member.initial}</span>
+                      <span className="label-caps px-3 text-[0.56rem] text-porcelana/55 sm:text-[0.62rem]">Foto em breve</span>
+                    </div>
+                  )}
+                </div>
+                <div data-cover aria-hidden className="absolute inset-0 origin-top bg-champ" />
+              </div>
+              <figcaption className="mt-4 sm:mt-5">
+                <span className="block font-display text-[clamp(1.35rem,2.6vw,2rem)] leading-tight">{member.fullName || member.name}</span>
+                <span className="mt-1 block text-sm text-porcelana/70">{member.role}</span>
+                <span className="mt-1 block text-xs font-semibold tracking-wide text-champ">{member.cro || `CRO-PB ${PREENCHER}`}</span>
+              </figcaption>
+            </figure>
+          ))}
         </div>
       </div>
     </section>

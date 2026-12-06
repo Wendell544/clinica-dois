@@ -192,7 +192,13 @@ export default function Procedures() {
                     <p className="truncate text-[15px] font-bold text-porcelana">{p.name}</p>
                     {!p.active && <Badge variant="outline" className="mt-1">Inativo</Badge>}
                   </div>
-                  <span className="text-right font-display text-xl font-semibold text-champ-light md:order-none">{formatCurrency(p.price)}</span>
+                  {p.price > 0 ? (
+                    <span className="text-right font-display text-xl font-semibold text-champ-light md:order-none">{formatCurrency(p.price)}</span>
+                  ) : (
+                    <span className="text-right text-sm text-muted-foreground md:order-none" title="Sem valor cadastrado: o valor é informado na comanda">
+                      Sem valor
+                    </span>
+                  )}
                   <span className="inline-flex items-center gap-1.5 text-sm text-muted-foreground md:justify-end">
                     <Clock className="size-3.5" />
                     {p.duration_min} min

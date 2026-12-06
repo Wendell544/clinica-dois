@@ -1,13 +1,19 @@
 import { QRCodeSVG } from 'qrcode.react'
 import { Logo } from '@/components/brand/Logo'
 import { ImplantLine } from '@/components/brand/ImplantMark'
-import { CLINIC, orFill, technicalDirectorLine } from '@/lib/clinic'
+import { CLINIC, hasWhatsApp, orFill, technicalDirectorLine } from '@/lib/clinic'
 import { formatDateShort, formatDateTime } from '@/lib/dates'
 import { formatCpf, formatCurrency, formatPhone, padNumber } from '@/lib/format'
 import { formatSlot } from '@/lib/schedule'
 import { comandaSubtotal, type Appointment, type Comanda } from '@/lib/types'
 import { clinicWhatsAppUrl } from '@/lib/whatsapp'
 import { cn } from '@/lib/utils'
+
+/** QR do rodapé: WhatsApp da clínica; enquanto o número não for informado, o Instagram (nunca um link quebrado). */
+const contactQr = () =>
+  hasWhatsApp()
+    ? { url: clinicWhatsAppUrl(), a4: 'WhatsApp da clínica', thermal: 'Fale conosco no WhatsApp' }
+    : { url: CLINIC.instagramUrl, a4: 'Instagram da clínica', thermal: `Siga @${CLINIC.instagramHandle}` }
 
 /**
  * Layouts da comanda (A4 e térmica 80 mm), usados na impressão e na
@@ -129,8 +135,8 @@ export function A4Sheet({ comanda: c, appointment }: { comanda: Comanda; appoint
           <Signature label="Profissional responsável" sub={CLINIC.fullName} />
         </div>
         <div className="flex flex-col items-center gap-1.5">
-          <QRCodeSVG value={clinicWhatsAppUrl()} size={92} level="M" fgColor="#120b0e" bgColor="#FFFFFF" />
-          <p className="text-[7pt] font-semibold uppercase tracking-[0.14em] text-[#5b4f54]">WhatsApp da clínica</p>
+          <QRCodeSVG value={contactQr().url} size={92} level="M" fgColor="#120b0e" bgColor="#FFFFFF" />
+          <p className="text-[7pt] font-semibold uppercase tracking-[0.14em] text-[#5b4f54]">{contactQr().a4}</p>
         </div>
       </section>
 
@@ -260,8 +266,8 @@ export function ThermalSheet({
       <Dash />
 
       <div className="flex flex-col items-center gap-1 text-center">
-        <QRCodeSVG value={clinicWhatsAppUrl()} size={104} level="M" fgColor="#000000" bgColor="#FFFFFF" />
-        <p className="text-[7.5pt] font-bold uppercase">Fale conosco no WhatsApp</p>
+        <QRCodeSVG value={contactQr().url} size={104} level="M" fgColor="#000000" bgColor="#FFFFFF" />
+        <p className="text-[7.5pt] font-bold uppercase">{contactQr().thermal}</p>
       </div>
 
       <div className="mt-7 text-center">

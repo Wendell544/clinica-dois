@@ -64,13 +64,21 @@ html[data-scene="ready"] .footer-stage {
 }
 
 /* Coração de partículas do rodapé: ao lado dos botões da chamada final (só a medida importa) */
+/* celular: só na faixa do botão do WhatsApp (os botões quebram em duas linhas) — nunca sobre "Agendar avaliação" */
 .footer-heart {
   position: absolute;
   right: 0;
-  bottom: -0.5rem;
-  width: 8.5rem;
-  height: 7.5rem;
+  bottom: -0.75rem;
+  width: 6.5rem;
+  height: 5rem;
   pointer-events: none;
+}
+@media (min-width: 640px) {
+  .footer-heart {
+    bottom: -0.5rem;
+    width: 8.5rem;
+    height: 7.5rem;
+  }
 }
 @media (min-width: 1024px) {
   .footer-heart {

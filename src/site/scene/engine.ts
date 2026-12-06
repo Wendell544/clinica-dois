@@ -404,9 +404,10 @@ const AT = {
   orbitFocus: uv(0.5, 0.62),
   left: uv(0.18, 0.3),
   calm: uv(0.85, 0.1),
-  introWide: uv(0.84, 0.2),
+  // no computador, acima do parágrafo de abertura (à direita) — a poeira não passa por trás do texto
+  introWide: uv(0.88, 0.075),
   introTall: uv(0.8, 0.15),
-  introFocusWide: uv(0.84, 0.2),
+  introFocusWide: uv(0.88, 0.075),
   introFocusTall: uv(0.8, 0.15),
   footer: uv(0.5, 0.5),
   /** apresentação de abertura: onde o dente se forma (centro, um pouco acima do meio) */
@@ -634,7 +635,7 @@ const POSES: Record<string, (o: Pose, c: PoseCtx) => void> = {
   intro(o, c) {
     setW(o, 1, 0, 0, 0, 0)
     o.at = c.wide ? AT.introWide : AT.introTall
-    o.scale = c.wide ? 0.42 : 0.36
+    o.scale = 0.36
     o.density = c.wide ? 0.42 : 0.32
     o.opacity = 0.75
     o.glow = 0.9
@@ -1734,25 +1735,32 @@ export function createSceneEngine(canvas: HTMLCanvasElement, mesh: ToothMesh, op
     for (let i = 1; i < chapters.length; i++) if (chapters[i].top <= focus) k = i
     let i0 = k, i1 = k, t = 0
     const half = (a: Chapter, b: Chapter) => Math.max(40, Math.min(viewH * 0.5, a.span * 0.5, b.span * 0.5))
-    const next = chapters[k + 1]
     const maxFocus = docHeight - viewH * 0.5
+    /** janela da troca entre dois capítulos (a mesma dos dois lados da borda) */
+    const windowFor = (a: Chapter, b: Chapter) => {
+      const h = half(a, b)
+      let start = b.top - h
+      // o último capítulo precisa terminar antes do fim da página (o dente remonta por inteiro;
+      // no celular a página acaba antes da janela simétrica)
+      const end = Math.max(start + 40, Math.min(b.top + h, maxFocus))
+      // rodapé: o dente só se remonta no trecho final da rolagem — no celular as partículas
+      // atravessavam os contatos e o endereço enquanto a pessoa lia
+      if (b.pose === 'assemble') start = Math.max(start, end - viewH * 0.6)
+      return { start, end }
+    }
+    const next = chapters[k + 1]
     if (next) {
-      const h = half(chapters[k], next)
-      if (focus > next.top - h) {
+      const w = windowFor(chapters[k], next)
+      if (focus > w.start) {
         i1 = k + 1
-        // o último capítulo precisa terminar antes do fim da página (o dente remonta por inteiro)
-        const end = Math.max(next.top - h + 40, Math.min(next.top + h, maxFocus))
-        t = (focus - (next.top - h)) / (end - (next.top - h))
+        t = (focus - w.start) / (w.end - w.start)
       }
     }
     if (i1 === k && k > 0) {
-      const h = half(chapters[k - 1], chapters[k])
-      // a mesma janela dos dois lados da borda — inclusive o fim antecipado do último capítulo
-      // (no celular a página acaba antes da janela simétrica: o dente ficava montado pela metade)
-      const end = Math.max(chapters[k].top - h + 40, Math.min(chapters[k].top + h, maxFocus))
-      if (focus < end) {
+      const w = windowFor(chapters[k - 1], chapters[k])
+      if (focus < w.end) {
         i0 = k - 1
-        t = (focus - (chapters[k].top - h)) / (end - (chapters[k].top - h))
+        t = (focus - w.start) / (w.end - w.start)
       }
     }
     fillPose(A, chapters[i0], y)

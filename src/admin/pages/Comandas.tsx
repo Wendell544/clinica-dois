@@ -84,9 +84,9 @@ export default function Comandas() {
       />
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
-        <StatCard index={0} icon={TrendingUp} label="Faturado no mês" value={formatCurrency(stats.revenue)} />
-        <StatCard index={1} icon={ReceiptText} label="Comandas no mês" value={stats.count} />
-        <StatCard index={2} icon={Receipt} label="Ticket médio" value={formatCurrency(stats.ticket)} />
+        <StatCard index={0} icon={TrendingUp} label="Faturado" value={formatCurrency(stats.revenue)} hint="neste mês" />
+        <StatCard index={1} icon={ReceiptText} label="Comandas" value={stats.count} hint="neste mês" />
+        <StatCard index={2} icon={Receipt} label="Ticket médio" value={formatCurrency(stats.ticket)} hint="por comanda, neste mês" />
       </div>
 
       <div className="relative sm:w-80">
