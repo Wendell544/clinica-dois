@@ -31,13 +31,21 @@ Legenda: `[x]` feito · `[~]` em andamento · `[ ]` a fazer
 - [x] SEO: HTML por página, canonical, sitemap, robots, JSON-LD Dentist, `lang="pt-BR"`
 
 ## Fase 3 — Verificar
-- [~] Typecheck, lint e build sem erros
-- [ ] Playwright: agendamento (celular e PC), painel, abertura (toca, pula, não repete), sem WebGL, reduzir movimento
-- [ ] Prints 390×844 e 1440×900 de todas as páginas, conferidos
-- [ ] Console sem erros; desempenho com CPU 4× (números no relatório)
-- [ ] Busca por restos do modelo = zero
+- [x] Typecheck, lint e build sem erros
+- [x] Playwright: agendamento (celular e PC), painel, abertura (toca, pula, não repete), sem WebGL, reduzir movimento
+      (`npm run test:e2e` → 41 aprovados, 11 pulados de propósito por tamanho de tela, 0 falhas, console sem erros)
+- [x] Prints 390×844 e 1440×900 de todas as páginas (site e painel), conferidos um a um; checagem extra a 360 px
+      → corrigidos: desfoque do vidro no Chrome/Android, semana da agenda no celular, comanda A4 no celular,
+      rótulos cortados, "R$ 0,00", arcada 3D (efeito de manchas → anéis de contorno), coração e dente do rodapé,
+      ordem da seção da equipe, poeira sobre o texto das páginas internas, lista de pacientes a 360 px
+- [x] Console sem erros; desempenho com CPU 4× (sem 3D: ~60 qps na rolagem; com 3D em software, pior caso: ~50 qps
+      no celular com o regulador) — números no relatório final
+- [x] Busca por restos do modelo = zero · RLS em todas as 8 tabelas · nenhuma chave secreta no código
+- [x] `npm run db:test` → A1–A11, B1–B4, C1–C7 e D1 (concorrência): tudo aprovado
 
 ## Fase 4 — Publicar e entregar
-- [ ] GitHub Actions → GitHub Pages (base `/clinica-dois/`, HTML por página + 404.html)
-- [ ] README em português
-- [ ] Relatório final (link, prints, [PREENCHER], demonstração, próximos passos)
+- [x] GitHub Actions → GitHub Pages (base `/clinica-dois/`, HTML por página + 404.html)
+- [ ] **Ativar o Pages (só o dono do repositório pode):** Settings → Pages → Source: "GitHub Actions";
+      depois Actions → "Publicar no GitHub Pages" → Run workflow
+- [x] README em português (recursos, Supabase passo a passo, variáveis no GitHub, domínio, painel, [PREENCHER])
+- [x] Relatório final (link, prints, [PREENCHER], demonstração, próximos passos)

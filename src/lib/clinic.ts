@@ -67,6 +67,8 @@ export const CLINIC = {
   phoneDisplay: '',
   phoneNumber: '',
   email: '',
+  /** Encarregado pelos dados pessoais (LGPD): nome e contato — vazio até a clínica informar */
+  dataOfficer: '',
   instagramHandle: 'sorrirpontocomsb',
   instagramUrl: 'https://www.instagram.com/sorrirpontocomsb/',
   linktreeUrl: 'https://linktr.ee/sorrirpontocoms',

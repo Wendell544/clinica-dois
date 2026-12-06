@@ -127,7 +127,7 @@ export default function Privacy() {
             </Block>
 
             <Block title="9. Canal sobre dados pessoais">
-              <p>Responsável pelo atendimento sobre dados pessoais (encarregado): {PREENCHER}.</p>
+              <p>Responsável pelo atendimento sobre dados pessoais (encarregado): {orFill(CLINIC.dataOfficer)}.</p>
             </Block>
 
             <Block title="10. Mudanças nesta política">
