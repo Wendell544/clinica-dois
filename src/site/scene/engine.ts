@@ -751,8 +751,10 @@ export function createSceneEngine(canvas: HTMLCanvasElement, mesh: ToothMesh, op
   try {
     renderer = new WebGLRenderer({
       canvas,
-      // antisserrilhado só em telas comuns de computador (em telas densas a resolução já basta)
-      antialias: !touch && !lowEnd && (window.devicePixelRatio || 1) < 1.5,
+      // antisserrilhado (MSAA): a cena é desenhada a no máximo 1,25× e, sem ele, as bordas da coroa
+      // serrilham nas telas densas (celulares, Mac). Nas placas de vídeo de celular custa pouco;
+      // aparelhos modestos ficam sem, e o regulador baixa a resolução se faltar fôlego.
+      antialias: !lowEnd,
       alpha: false,
       stencil: false,
       powerPreference: 'high-performance',

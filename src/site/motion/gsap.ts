@@ -31,12 +31,18 @@ export const prefersReducedMotion = () => media('(prefers-reduced-motion: reduce
 /** Mouse de verdade (desktop/notebook) — cursor personalizado, ímã e rolagem suave */
 export const hasFinePointer = () => media('(hover: hover) and (pointer: fine)')
 
-/** Aparelho modesto? (poucos núcleos ou pouca memória) → reduz resolução do 3D */
+/**
+ * Aparelho modesto? (pouca memória ou poucos núcleos) → reduz resolução e detalhes do 3D.
+ * No Safari (Mac, iPhone e iPad — e todo navegador do iPhone usa o motor dele) o número de núcleos
+ * vem limitado de propósito (2 no iPhone) para dificultar a identificação do aparelho: ali ele não
+ * diz nada sobre o desempenho e fica de fora. O regulador da cena ajusta a qualidade em tempo real.
+ */
 export function isLowEndDevice() {
   if (typeof navigator === 'undefined') return false
-  const cores = navigator.hardwareConcurrency ?? 8
-  const memory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 8
-  return cores <= 4 || memory <= 3
+  const memory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory
+  if (memory !== undefined && memory <= 3) return true
+  if (navigator.vendor?.startsWith('Apple')) return false
+  return (navigator.hardwareConcurrency ?? 8) <= 4
 }
 
 /** Vibração curtinha de confirmação (Android). No iPhone é ignorada, sem erro. */
