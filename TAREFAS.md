@@ -37,7 +37,8 @@ Legenda: `[x]` feito · `[~]` em andamento · `[ ]` a fazer
 - [x] Prints 390×844 e 1440×900 de todas as páginas (site e painel), conferidos um a um; checagem extra a 360 px
       → corrigidos: desfoque do vidro no Chrome/Android, semana da agenda no celular, comanda A4 no celular,
       rótulos cortados, "R$ 0,00", arcada 3D (efeito de manchas → anéis de contorno), coração e dente do rodapé,
-      ordem da seção da equipe, poeira sobre o texto das páginas internas, lista de pacientes a 360 px
+      ordem da seção da equipe, poeira sobre o texto das páginas internas, lista de pacientes a 360 px, fundo do cabeçalho e das
+      barras do celular mais sólido (texto de trás não aparece), cartão "Próximo" da agenda com o período
 - [x] Console sem erros; desempenho com CPU 4× (sem 3D: ~60 qps na rolagem; com 3D em software, pior caso: ~50 qps
       no celular com o regulador) — números no relatório final
 - [x] Busca por restos do modelo = zero · RLS em todas as 8 tabelas · nenhuma chave secreta no código

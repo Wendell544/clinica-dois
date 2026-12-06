@@ -187,7 +187,8 @@
 }
 
 @utility glass {
-  background: linear-gradient(180deg, rgb(29 19 23 / 0.86), rgb(18 11 14 / 0.78));
+  /* opaco o bastante para ficar legível mesmo onde o desfoque não é aplicado */
+  background: linear-gradient(180deg, rgb(29 19 23 / 0.93), rgb(18 11 14 / 0.9));
   backdrop-filter: blur(18px) saturate(140%);
 }
 

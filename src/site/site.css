@@ -469,7 +469,7 @@
       box-shadow 0.5s;
   }
   .site-header[data-scrolled="true"] {
-    background-color: rgb(18 11 14 / 0.9);
+    background-color: rgb(18 11 14 / 0.95);
     box-shadow: 0 1px 0 rgb(214 181 130 / 0.12);
   }
   .menu-toggle {

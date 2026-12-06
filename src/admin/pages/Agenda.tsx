@@ -347,7 +347,13 @@ export default function Agenda() {
           icon={Clock}
           label="Próximo"
           value={stats.next ? formatSlot(stats.next.time) : '—'}
-          hint={stats.next ? `${stats.next.patient_name} · ${formatDateShort(stats.next.date)}` : 'nenhum horário à frente'}
+          hint={
+            stats.next
+              ? `${stats.next.patient_name} · ${formatDateShort(stats.next.date)}`
+              : layout === 'lista' && view === 'todos'
+                ? 'nenhum horário à frente'
+                : `nenhum horário à frente ${viewLabel}`
+          }
         />
       </div>
 
